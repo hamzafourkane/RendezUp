@@ -1,7 +1,7 @@
 {
-  "name": "mh-solutions-dashboard",
+  "name": "rendezup-client",
   "version": "1.0.0",
-  "description": "M&H Solutions - Enterprise Admin & Management Dashboard built with React 19 and Tailwind CSS",
+  "description": "RendezUp - Modern Appointment Management & Scheduling Platform (MERN Stack)",
   "private": true,
   "dependencies": {
     "@chakra-ui/hooks": "^2.1.4",
@@ -29,6 +29,8 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "server": "npm --prefix server run dev",
+    "server:seed": "npm --prefix server run seed",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
