@@ -1,4 +1,4 @@
-# RendezUp — Smart Appointment & Management Platform ⚡️
+# RendezUp : Smart Appointment & Management Platform ⚡️
 
 [![React](https://img.shields.io/badge/React-19.0.0-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -151,11 +151,4 @@ RendezUp/
 | **Services** | `/api/services` | `GET` | Public | List available appointment services |
 | **Dashboard** | `/api/dashboard/stats` | `GET` | Private | Aggregated KPIs, charts & weekly trends |
 
----
 
-## 📄 License & Attribution
-
-This project is licensed under the [MIT License](LICENSE.md).
-
-Developed by **Hamza Fourkane** — EMSI 4IIR PFA.
-UI layout and dashboard components are adapted from the open-source Horizon UI design system.
