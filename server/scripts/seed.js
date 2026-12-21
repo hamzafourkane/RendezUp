@@ -1,3 +1,8 @@
+if (!process.argv.includes('--reset-demo') || process.env.NODE_ENV === 'production') {
+  console.error('Refusing to clear data. Use npm run seed -- --reset-demo on a disposable development database.');
+  process.exit(1);
+}
+
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const bcrypt = require('bcryptjs');
@@ -11,6 +16,9 @@ dotenv.config();
 
 const seedData = async () => {
   try {
+    if (process.env.NODE_ENV === 'production' || !/^mongodb:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/rendezup_demo$/.test(process.env.MONGO_URI || '')) {
+      throw new Error('Seeding requires a local rendezup_demo database in development.');
+    }
     console.log('[Seed] Connecting to MongoDB...');
     await mongoose.connect(process.env.MONGO_URI);
     console.log('[Seed] Connected.');

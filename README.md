@@ -13,17 +13,13 @@ Developed as part of the **4IIR PFA (Projet de Fin d'Année)** at **EMSI (École
 
 ---
 
-## 🌟 Key Features
+## What works in this branch
 
-* **Smart Appointment Booking**: Schedule appointments, prevent conflicting/double bookings, and manage appointment lifecycles (`PENDING`, `CONFIRMED`, `CANCELLED`, `COMPLETED`).
-* **Multi-Role Authentication & Authorization**: Secure JWT-based access control with hashed passwords (`bcryptjs`) for **Clients**, **Providers/Specialists**, and **Admins**.
-* **Interactive Business Analytics**: Integrated **ApexCharts** visualizing weekly revenue, daily traffic, task progression, and appointment status distribution.
-* **Modern & Responsive UI**: Built with Tailwind CSS, supporting dark/light mode and full **Right-to-Left (RTL)** layout for Arabic and multilingual use.
-* **Service Offerings Catalog**: Manage services with customizable duration, pricing, categories, and assigned providers.
-* **High-Performance Data Tables**: Checkable and filterable tables powered by **TanStack React Table v8**.
-* **Integrated Calendar**: Date-selection and schedule inspection powered by **React Calendar**.
+The home page calls `GET /api/services` and filters active services by name, category or provider. It handles loading, empty results and network errors. The screenshot shows the compiled React interface with fictional API responses.
 
----
+![RendezUp service catalog using sample data](preview.png)
+
+The [Express routes](server/routes/) also cover authentication, appointment booking and dashboard statistics. Booking and role management are API features. The separate admin and RTL screens still contain Horizon UI examples and sample metrics.
 
 ## 🛠️ Tech Stack
 
@@ -63,6 +59,10 @@ cd RendezUp
 ```
 
 ### 2. Backend Setup
+Create `server/.env` from [the example](server/.env.example). Set a private JWT secret and check the MongoDB URI before starting. Keep the environment file local.
+
+**Optional reset:** seeding deletes users, services and appointments. The seed command only accepts a local MongoDB database named `rendezup_demo` and refuses production mode. Skip the reset to preserve existing records.
+
 From the project root:
 
 ```bash
@@ -71,7 +71,7 @@ cd server
 npm install
 
 # (Optional) Seed the database with sample users, services, and appointments
-npm run seed
+npm run seed -- --reset-demo
 
 # Start the backend server in development mode
 npm run dev
@@ -94,7 +94,7 @@ In a new terminal window from the project root:
 
 ```bash
 # Install frontend dependencies
-npm install
+npm ci --legacy-peer-deps
 
 # Start the React frontend application
 npm start
